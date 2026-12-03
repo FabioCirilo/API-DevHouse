@@ -1,4 +1,5 @@
 import express from 'express'
+import cors from 'cors'
 import mongoose from 'mongoose'
 import routes from './routes'
 import path from 'path'
@@ -16,6 +17,8 @@ class App {
   }
 
   middleware() {
+    this.server.use(cors())
+
     this.server.use(
       '/files',
       express.static(path.resolve(__dirname, '..', 'uploads'))
