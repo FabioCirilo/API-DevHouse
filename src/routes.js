@@ -21,5 +21,7 @@ routes.delete('/houses', HouseController.destroy)
 routes.get('/dashboard', DashboardController.show)
 
 routes.post('/houses/:house_id/reserva', ReservaController.store)
+routes.get('/reservas', ReservaController.index)
+routes.delete('/reservas/:reserva_id', ReservaController.destroy)
 
 export default routes

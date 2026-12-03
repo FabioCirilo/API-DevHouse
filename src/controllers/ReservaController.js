@@ -3,6 +3,14 @@ import Reserva from '../models/Reserva'
 import User from '../models/User'
 
 class ReservaController {
+  async index(req, res) {
+    const { user_id } = req.headers
+
+    const reservas = await Reserva.find({ user: user_id }).populate('house')
+
+    return res.json(reservas)
+  }
+
   async store(req, res) {
     const { user_id } = req.headers
     const { house_id } = req.params
@@ -33,6 +41,13 @@ class ReservaController {
     await reserva.populate(['house', 'user'])
 
     return res.json(reserva)
+  }
+
+  async destroy(req, res) {
+    const { reserva_id } = req.params
+
+    const reserva = await Reserva.findByIdAndDelete(reserva_id)
+    return res.send()
   }
 }
 
